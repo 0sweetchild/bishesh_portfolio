@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  --color-dark-bg: #030303;
+  --color-dark-surface: #0a0a0c;
+  --color-accent-purple: #c084fc;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-orange: #fb923c;
+}
+
+/* Custom Base Styles */
+html {
+  background-color: var(--color-dark-bg);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-dark-bg);
+  min-height: 100vh;
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Cursor Styles - only applied on desktop hover devices */
+@media (pointer: fine) {
+  .custom-cursor {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                width 0.3s ease, 
+                height 0.3s ease, 
+                background-color 0.3s ease, 
+                border-color 0.3s ease;
+  }
+
+  .custom-cursor-dot {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #fff;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+  }
+
+  body {
+    cursor: none;
+  }
+
+  a, button, [role="button"], input, textarea, select {
+    cursor: none;
+  }
+  
+  /* Cursor hover interactions */
+  .cursor-hover-active {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-accent {
+  background: rgba(192, 132, 252, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(192, 132, 252, 0.1);
+}
+
+/* GSAP Animations Utility */
+.text-reveal-wrapper {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.text-reveal-item {
+  display: inline-block;
+  transform: translateY(105%);
+}
+
+.glow-bg {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-purple) 0%, var(--color-accent-cyan) 40%, transparent 70%);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+/* Restore normal cursor when hovering over toolbox */
+.toolbox-ui, .toolbox-ui * {
+  cursor: default !important;
+}
+
+.toolbox-ui button, 
+.toolbox-ui a,
+.toolbox-ui input[type="range"] {
+  cursor: pointer !important;
+}
+
+/* Hide custom cursor when hovering over elements that restore native cursor */
+body:has(.toolbox-ui:hover) .custom-cursor,
+body:has(.toolbox-ui:hover) .custom-cursor-dot {
+  opacity: 0 !important;
+}
